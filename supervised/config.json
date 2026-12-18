@@ -1,0 +1,68 @@
+{
+  "seed": 20261212,
+  "lr": 0.001,
+  "optimizer": "SOAP",
+  "weight_decay": 0.0,
+  "micro_batch": 2,
+  "accumulate": 4,
+  "grad_clip": 1.0,
+  "cloud_counts": [
+    500,
+    250,
+    100,
+    100,
+    250
+  ],
+  "query_counts": [
+    4096,
+    512,
+    256,
+    128
+  ],
+  "loss_weights": {
+    "velocity": 1.0,
+    "pressure": 1.0,
+    "wall": 0.25,
+    "inlet": 0.25,
+    "outlet_pressure": 0.1
+  },
+  "pressure_scale": "140 * prescribed_Vin_m_s",
+  "eval_every": 500,
+  "checkpoint_every": 500,
+  "validation_points": 16384,
+  "evaluation_chunk": 4096,
+  "improvement_relative": 0.001,
+  "selection_score": "mean_geometry(mean(norm(v_pred-v_ref)/Vin) + mean(abs(p_pred-p_ref)/(140*Vin)))",
+  "architecture": {
+    "width": 256,
+    "layers": 4,
+    "heads": 8,
+    "blocks": 3
+  },
+  "selection": "accept",
+  "qa_policy": "accept_registry_original_numerical",
+  "test_during_training": false,
+  "max_epochs": 24000,
+  "betas": [
+    0.95,
+    0.95
+  ],
+  "precondition_frequency": 10,
+  "initial_cosine_epochs": 14000,
+  "warmup_epochs": 200,
+  "initial_min_factor": 0.01,
+  "cycle_base_lr": 0.0001,
+  "cycle_epochs": 10000,
+  "cycle_warmup_epochs": 200,
+  "cycle_peak_factor": 1.5,
+  "cycle_min_factor": 0.2,
+  "cycle_scale_decrement": 0.05,
+  "epoch_definition": "one shuffled traversal of every train directed case",
+  "early_stopping": false,
+  "pressure_output": "raw_p * signed_outlet_distance * 140 * Vin",
+  "augmentation": [
+    "rotation",
+    "reflection",
+    "axis_permutation"
+  ]
+}

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+cache/
+runs/
+article-data/
+*.stl
+*.pt
+*.pth
+*.npz
+*.zip
